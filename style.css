@@ -1,0 +1,134 @@
+@layer reset, tokens, base, components, utilities;
+
+@font-face {
+   font-family: 'Outfit', sans-serif;
+   src: url('/assets/font/Outfit-Regular.ttf');
+   font-weight: 400;
+}
+
+@font-face {
+   font-family: 'Outfit', sans-serif;
+   src: url('/assets/font/Outfit-Bold.ttf');
+   font-weight: 700;
+}
+
+@layer reset {
+   *,
+   *::before,
+   *::after {
+      box-sizing: border-box;
+   }
+
+   body,
+   h1,
+   p {
+      margin: 0;
+   }
+
+   body {
+      min-block-size: 100vh;
+   }
+
+   h1 {
+      text-wrap: pretty;
+   }
+
+   p {
+      text-wrap: pretty;
+   }
+
+   img {
+      max-inline-size: 100%;
+      display: block;
+   }
+}
+
+@layer tokens {
+   :root {
+      /* colors */
+      --white: hsl(0, 0%, 100%);
+      --slate-300: hsl(212, 45%, 89%);
+      --slate-500: hsl(216, 15%, 48%);
+      --slate-900: hsl(218, 44%, 22%);
+
+      --card-bg-clr: var(--white);
+      --heading-clr: var(--slate-900);
+      --text-clr: var(--slate-500);
+      --page-bg-clr: var(--slate-300);
+
+      /* typography */
+      --ff: 'Outfit';
+      --fw-regular: 400;
+      --fw-bold: 700;
+      --fs-heading: 1.375rem;
+      --fs-text: 0.938rem;
+      --lh-heading: 1.2;
+      --lh-text: 1.4;
+      --ls-heading: 0;
+      --ls-text: 0.2;
+
+      /* spacing */
+      --space-40: 2.5rem;
+      --space-24: 1.5rem;
+      --space-16: 1rem;
+   }
+}
+
+@layer base {
+   body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: var(--space-24);
+      background-color: var(--page-bg-clr);
+      font-family: var(--ff);
+   }
+   main {
+   }
+   article {
+      padding: var(--space-24);
+      background-color: var(--card-bg-clr);
+      border-radius: 2rem;
+      max-width: 450px;
+   }
+   article img {
+      border-radius: 1rem;
+   }
+   img {
+      size: 100%;
+   }
+   h1 {
+      font-size: var(--fs-heading);
+      font-weight: var(--fw-bold);
+      line-height: var(--lh-heading);
+      letter-spacing: var(--ls-heading);
+      padding: var(--space-24) 0 var(--space-24) 0;
+      color: var(--heading-clr);
+   }
+   p {
+      font-weight: var(--fw-regular);
+      font-size: var(--fs-text);
+      line-height: var(--lh-text);
+      letter-spacing: var(--ls-text);
+      padding-bottom: var(--space-24);
+      color: var(--text-clr);
+   }
+   h1,
+   p {
+      text-align: center;
+   }
+   footer {
+      padding: var(--space-40);
+   }
+}
+
+@layer utilities {
+   .attribution {
+      font-size: 11px;
+      text-align: center;
+   }
+   .attribution a {
+      color: hsl(228, 45%, 44%);
+   }
+}
